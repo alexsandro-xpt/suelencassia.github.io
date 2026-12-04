@@ -1,34 +1,31 @@
 
-Sou Fonoaudióloga com experiência desde 2014, atuando em Ipatinga (MG). Minha trajetória é marcada por um compromisso profundo com o cuidado humanizado, a escuta ativa e o respeito às particularidades de cada paciente — especialmente crianças neurodivergentes, com quem compartilho uma vivência afetiva também como mãe atípica.
+Sou Fonoaudióloga, com atuação profissional desde 2014 e experiência na reabilitação de pacientes com alterações neurológicas e distúrbios da deglutição.
 
-Sou pós-graduada em:
-•	Distúrbios da Fala e da Linguagem
-•	ABA (Applied Behavior Analysis)
-•	TEA – Transtorno do Espectro Autista
+Minha trajetória profissional foi construída na assistência clínica, hospitalar e domiciliar, com experiência no acompanhamento de pacientes adultos e pediátricos que necessitam de cuidados fonoaudiológicos especializados.
 
-Atualmente, estou em processo de especialização em Linguagem, com ênfase nos Distúrbios de Aprendizagem e na Atuação Educacional  pelo Instituto CEFAC-SP.
+Atualmente, meu foco de atuação particular é a avaliação e reabilitação da disfagia em crianças e adultos, por meio de atendimento domiciliar (Home Care), em Ipatinga – MG.
 
-Sou habilitada nas seguintes metodologias:
-•	PECS (Sistema de Comunicação por Troca de Figuras) – PECS Brasil
-•	Método Multigestos – pistas multissensoriais para facilitar a produção da fala
-•	Método das Boquinhas – intervenção em distúrbios e dificuldades da leitura e escrita
+Atendimento especializado em disfagia infantil e adulto
 
+Atendo crianças com dificuldades de deglutição, que podem apresentar limitações para engolir alimentos, líquidos e saliva, incluindo pacientes que fazem uso de gastrostomia (GTT). O acompanhamento fonoaudiológico envolve a avaliação das condições de deglutição e o planejamento de intervenções individualizadas, considerando as necessidades clínicas e funcionais de cada criança.
 
-Ao longo dos anos, desenvolvi uma sólida atuação na reabilitação de pacientes com distúrbios neurológicos, especialmente na área da linguagem e da disfagia.
-•	No Centro de Reabilitação Neurológica do Hospital Márcio Cunha, atuei diretamente na reabilitação de pacientes com sequelas neurológicas, com um olhar sempre centrado no cuidado integral.
-• Realizo, desde a minha formação, reabilitação Fonoaudiológica a crianças e adolescentes com TEA e outros transtornos do neurodesenvolvimento em clínicas privadas e atendimento especializado domiciliar.
-•	Atualmente, integro a equipe do Serviço de Atenção Domiciliar (SAD), por meio da Prefeitura de Ipatinga, atendendo pacientes com condições neurológicas — adultos e pediátricos — no conforto de seus lares.
-•	Também faço parte da equipe do NATEA (Núcleo de Atendimento ao Transtorno do Espectro Autista), onde realizo atendimentos individuais, em grupo e oficinas para pais, promovendo o desenvolvimento e a autonomia de crianças e adolescentes com TEA.
+Na população adulta, atuo na avaliação e reabilitação da disfagia associada a condições neurológicas, doenças e sequelas que podem comprometer a capacidade de deglutir, a segurança da alimentação e a qualidade de vida.
 
+O atendimento domiciliar possibilita um cuidado mais próximo e individualizado, permitindo compreender a rotina e as necessidades do paciente, orientar familiares e cuidadores e desenvolver estratégias terapêuticas adequadas à sua condição clínica e funcional.
+Meu objetivo é promover uma deglutição mais segura, favorecer a funcionalidade alimentar e contribuir para a qualidade de vida do paciente, sempre respeitando seus limites e suas possibilidades.
 
-Ofereço atendimento particular domiciliar com vagas limitadas, totalmente personalizado, respeitando o tempo, o perfil e as necessidades de cada criança e sua família.
+Minha trajetória profissional inclui atuação no Serviço de Atenção Domiciliar (SAD) do Hospital Municipal Eliane Martins (2022 – atual), no atendimento a pacientes adultos e pediátricos com condições neurológicas e disfagia; no Centro de Reabilitação Neurológica do Hospital Márcio Cunha (2017 – 2019), na reabilitação de pacientes com sequelas neurológicas; no NATEA (2024 – 2025), com atendimento a crianças com TEA e orientação familiar; e em clínica particular (2014 – 2025), com reabilitação dos distúrbios da fala e da linguagem em crianças e adolescentes com transtornos do neurodesenvolvimento.
 
-Meu compromisso é promover a autonomia, a qualidade de vida e a dignidade dos meus pacientes, com escuta ativa, empatia, ética e dedicação, caminhando ao lado de cada família com respeito à sua história e compromisso com os melhores resultados da fonoaudiologia.
+Acredito que cada paciente precisa ser compreendido em sua singularidade. Na disfagia, esse olhar é ainda mais importante, pois a alimentação envolve saúde, desenvolvimento, segurança, funcionalidade e qualidade de vida.
 
-Seja bem-vindo(a)!
+Meu compromisso é oferecer um atendimento pautado na ética, no conhecimento técnico, na escuta ativa e no acolhimento às famílias.
+
+Se você procura atendimento fonoaudiológico domiciliar especializado em disfagia infantil ou adulto em Ipatinga (MG), entre em contato. Juntos somos mais fortes!
 
 
 **Aguardo seu contato!**  
+
+✅Marque sua avaliação [Whatsapp](https://wa.me/+5531988387168).
 
 ✅Acesse meu currículo [linkedin](https://www.linkedin.com/in/fonosuelen-c%C3%A1ssia/)
 
