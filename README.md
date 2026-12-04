@@ -23,9 +23,7 @@ Juntos somos mais fortes!
 
 ✅Acesse meu currículo [linkedin](https://www.linkedin.com/in/fonosuelen-c%C3%A1ssia/)
 
-✅Me acompanhe no [Instagram](https://www.instagram.com/suelencassia.fono/) 
-
-✅Entre em contato pelo [e-mail](mailto:suelencassiafonoaudiologa@gmail.com)
+✅Me acompanhe no [Instagram](https://www.instagram.com/fonosuelencassia/)/). 
 
 
 
