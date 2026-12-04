@@ -23,7 +23,7 @@ Juntos somos mais fortes!
 
 ✅Acesse meu currículo [linkedin](https://www.linkedin.com/in/fonosuelen-c%C3%A1ssia/)
 
-✅Me acompanhe no [Instagram](https://www.instagram.com/fonosuelencassia/)/). 
+✅Me acompanhe no [Instagram](https://www.instagram.com/fonosuelencassia/). 
 
 
 
