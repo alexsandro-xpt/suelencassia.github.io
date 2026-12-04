@@ -1,6 +1,6 @@
 Sou Fonoaudióloga, com atuação profissional desde 2014 e experiência na reabilitação de pacientes com alterações neurológicas e distúrbios da deglutição.
 
-Atuo na reabilitação fonoaudiológica da disfagia infantil, garantindo uma alimentação segura, eficiente e prazerosa de acordo com as necessidades neurológicas, estruturais e sensoriais de cada criança.
+Atuo na reabilitação fonoaudiológica da disfagia infantil, garantindo uma alimentação segura, eficiente e prazerosa de acordo com as necessidades neurológicas, estruturais e sensoriais de cada criança, adulto e idoso.
 
 Meu atendimento é realizado no conforto do seu lar!
 
