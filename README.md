@@ -13,7 +13,7 @@ Acredito que cada paciente precisa ser compreendido em sua singularidade. Na dis
 
 Meu compromisso é oferecer um atendimento pautado na ética, no conhecimento técnico, na escuta ativa e no acolhimento às famílias.
 
-Se você procura atendimento fonoaudiológico domiciliar especializado em disfagia infantil ou adulto em Ipatinga (MG), entre em contato. Eu posso te ajudar!
+Se você procura atendimento fonoaudiológico domiciliar especializado em disfagia infantil em Ipatinga (MG), entre em contato. Eu posso te ajudar!
 
 Juntos somos mais fortes!
 
