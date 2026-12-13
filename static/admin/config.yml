@@ -4,7 +4,7 @@
 backend:
   name: github
   repo: USUARIO/REPOSITORIO
-  branch: main
+  branch: hugo
   commit_messages:
     create: "Conteúdo: cria {{slug}}"
     update: "Conteúdo: atualiza {{slug}}"
