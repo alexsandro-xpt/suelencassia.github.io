@@ -1,0 +1,65 @@
+# Publica o site no GitHub Pages a cada push no branch main.
+# No repositório: Settings → Pages → Source: "GitHub Actions".
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.148.2
+    steps:
+      - name: Instalar Hugo
+        run: |
+          wget -O "${{ runner.temp }}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Gerar site
+        env:
+          HUGO_ENVIRONMENT: production
+          TZ: America/Sao_Paulo
+        run: |
+          # O endereço final (domínio próprio ou usuario.github.io/repo) vem do próprio GitHub.
+          hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          # O painel /admin/ é usado só no computador local; não vai para o site publicado.
+          rm -rf public/admin
+
+      - name: Enviar artefato
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

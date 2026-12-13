@@ -1,0 +1,12 @@
+# Configuração técnica do site.
+# Textos, contatos e SEO são editados pelo painel (/admin/) e ficam em data/home.yaml e data/site.yaml.
+
+# Troque pelo domínio final antes de publicar, ex.: "https://www.seudominio.com.br/"
+baseURL = "/"
+languageCode = "pt-BR"
+title = "Suelen Cássia · Fonoaudióloga em Ipatinga (MG)"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[imaging]
+  quality = 82
+  resampleFilter = "Lanczos"

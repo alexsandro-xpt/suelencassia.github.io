@@ -1,0 +1,107 @@
+# Textos da página. Edite à vontade.
+#
+# Regras rápidas:
+#  - Mantenha os espaços do começo de cada linha (indentação) como estão.
+#  - Textos ficam entre aspas "assim".
+#  - Para destacar em itálico, coloque a palavra entre asteriscos: *palavra*
+#    (no título do topo, marque uma palavra por vez: *duas* *palavras*).
+#  - Telefone, Instagram e LinkedIn ficam no arquivo data/site.yaml.
+#  - Mais fácil: editar tudo pelo painel em /admin/.
+
+menu:
+  botao: "Marcar avaliação"
+  links:
+    - texto: "Atuação"
+      ancora: "atuacao"
+    - texto: "Sobre"
+      ancora: "sobre"
+    - texto: "Contato"
+      ancora: "contato"
+
+hero:
+  chamada: "Fonoaudióloga · CRFa 6-9457 · Atendimento domiciliar em Ipatinga (MG)"
+  titulo: "Promovendo uma alimentação mais *segura* e um envelhecimento com mais autonomia e qualidade de vida."
+  subtitulo: "Reabilitação da disfagia e estimulação cognitiva."
+  botao_principal: "Marcar avaliação pelo WhatsApp"
+  botao_secundario: "Enviar mensagem"
+  foto: "images/foto-hero.png"
+  foto_alt: "Suelen Cássia, fonoaudióloga, sorrindo de jaleco branco"
+
+resumo:
+  - destaque: "Desde 2014"
+    texto: "Atuação profissional"
+  - destaque: "Em domicílio"
+    texto: "Cuidado próximo e individualizado"
+  - destaque: "Todas as idades"
+    texto: "Crianças, adultos e idosos"
+  - destaque: "Ipatinga"
+    texto: "Minas Gerais"
+
+atuacao:
+  rotulo: "Atuação"
+  titulo: "Uma alimentação segura, eficiente e *prazerosa.*"
+  cartoes:
+    - titulo: "Avaliação da deglutição"
+      texto: "Avaliação fonoaudiológica de crianças, adultos e idosos com dificuldades de deglutição decorrentes de sequelas neurológicas."
+    - titulo: "Reabilitação fonoaudiológica"
+      texto: "Atendimento fonoaudiológico especializado na reabilitação das alterações da deglutição em crianças, adultos e idosos."
+    - titulo: "Estimulação cognitiva"
+      texto: "Programa de atendimento a idosos direcionado à promoção do envelhecimento saudável, por meio de atividades que estimulam memória, atenção, linguagem e raciocínio."
+
+sobre:
+  rotulo: "Sobre"
+  titulo: "Fonoaudióloga especializada em *Deglutição* e *Estimulação Cognitiva.*"
+  paragrafos:
+    - "Sou fonoaudióloga, com atuação profissional desde 2014, dedicada à reabilitação de crianças, adultos e idosos com alterações neurológicas e distúrbios da deglutição (disfagia)."
+    - "Meu objetivo é promover uma deglutição mais segura, favorecer a funcionalidade alimentar e estimular capacidades, valorizando a autonomia e a qualidade de vida em todas as fases, sempre respeitando os limites e as possibilidades de cada paciente."
+    - "Meu compromisso é oferecer um atendimento pautado na ética, no conhecimento científico, na escuta ativa e no acolhimento às famílias, porque acredito em um cuidado que vai além da reabilitação de funções."
+  frase: "Cuidado individualizado, ciência e acolhimento."
+  foto: "images/foto-sobre.png"
+  foto_alt: "Suelen Cássia em seu consultório, de jaleco e estetoscópio"
+
+trajetoria:
+  mostrar: true   # troque para false para esconder a seção inteira
+  rotulo: "Trajetória"
+  titulo: "Mais de dez anos de *cuidado.*"
+  itens:
+    - periodo: "2022 – atual"
+      titulo: "Serviço de Atenção Domiciliar (SAD) · Hospital Municipal Eliane Martins"
+      texto: "Atendimento a pacientes adultos e pediátricos com condições neurológicas, ressaltando-se a disfagia."
+    - periodo: "2024 – 2025"
+      titulo: "NATEA"
+      texto: "Atendimento a crianças com TEA e orientação familiar."
+    - periodo: "2017 – 2019"
+      titulo: "Centro de Reabilitação Neurológica · Hospital Márcio Cunha"
+      texto: "Reabilitação de pacientes com sequelas neurológicas."
+    - periodo: "2014 – 2025"
+      titulo: "Clínica particular"
+      texto: "Reabilitação dos distúrbios da fala e da linguagem em crianças e adolescentes com transtornos do neurodesenvolvimento."
+
+contato:
+  rotulo: "Contato"
+  titulo: "Juntos somos mais *fortes.*"
+  texto: "Se você procura atendimento fonoaudiológico domiciliar em Ipatinga, entre em contato. Eu posso te ajudar."
+  rotulo_whatsapp: "WhatsApp"
+  rotulo_instagram: "Instagram"
+  rotulo_linkedin: "Currículo"
+  formulario:
+    titulo: "Envie uma mensagem"
+    nome: "Nome"
+    telefone: "Telefone / WhatsApp"
+    telefone_exemplo: "(31) 9 0000-0000"
+    para: "O atendimento é para"
+    opcoes: ["Criança", "Adulto", "Idoso"]
+    opcao_inicial: "Adulto"
+    mensagem: "Como posso ajudar?"
+    botao: "Enviar pelo WhatsApp"
+    confirmacao: "Sua mensagem foi aberta no WhatsApp. Basta confirmar o envio por lá."
+    # Começo da mensagem que chega no WhatsApp (o nome da pessoa entra logo depois).
+    saudacao: "Olá, Suelen! Meu nome é"
+
+rodape:
+  versiculo:
+    mostrar: true   # troque para false para esconder o versículo
+    texto: "“Porque eu, o SENHOR, o seu Deus, o seguro pela mão direita e lhe digo: ‘Não tema; eu o ajudarei’.”"
+    referencia: "Isaías 41:13"
+  logo_alt: "Suelen Cássia · Fonoaudióloga · CRFa 6-9457"
+  texto: "Atendimento domiciliar em Ipatinga (MG)"

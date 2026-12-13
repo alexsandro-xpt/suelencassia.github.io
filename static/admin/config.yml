@@ -1,0 +1,175 @@
+# Configuração do painel Decap CMS (/admin/).
+
+# Publicação: troque pelo seu repositório no GitHub (usuario/repositorio).
+backend:
+  name: github
+  repo: USUARIO/REPOSITORIO
+  branch: main
+  commit_messages:
+    create: "Conteúdo: cria {{slug}}"
+    update: "Conteúdo: atualiza {{slug}}"
+    delete: "Conteúdo: remove {{slug}}"
+    uploadMedia: "Mídia: envia {{path}}"
+    deleteMedia: "Mídia: remove {{path}}"
+
+# Teste local sem GitHub: rode "npx decap-server" junto com "hugo server".
+local_backend: true
+
+locale: pt
+site_url: /
+media_folder: assets/images
+public_folder: images
+
+collections:
+  - name: pagina
+    label: Página
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: Textos da página
+        file: data/home.yaml
+        fields:
+          - name: menu
+            label: Menu
+            widget: object
+            collapsed: true
+            fields:
+              - { name: botao, label: Texto do botão, widget: string }
+              - name: links
+                label: Links
+                widget: list
+                summary: "{{fields.texto}}"
+                fields:
+                  - { name: texto, label: Texto, widget: string }
+                  - { name: ancora, label: Seção de destino, widget: select, options: [atuacao, sobre, trajetoria, contato] }
+
+          - name: hero
+            label: Topo
+            widget: object
+            collapsed: true
+            fields:
+              - { name: chamada, label: Chamada (linha pequena), widget: string }
+              - { name: titulo, label: Título, widget: text, hint: "Itálico: coloque a palavra entre asteriscos, uma por vez. Ex.: mais *segura* e" }
+              - { name: subtitulo, label: Subtítulo, widget: string }
+              - { name: botao_principal, label: Botão principal (WhatsApp), widget: string }
+              - { name: botao_secundario, label: Botão secundário, widget: string }
+              - { name: foto, label: Foto (recortada, fundo transparente, proporção 3:4), widget: image }
+              - { name: foto_alt, label: Descrição da foto (acessibilidade), widget: string }
+
+          - name: resumo
+            label: Resumo (faixa de destaques)
+            widget: list
+            collapsed: true
+            summary: "{{fields.destaque}}"
+            fields:
+              - { name: destaque, label: Destaque, widget: string }
+              - { name: texto, label: Texto, widget: string }
+
+          - name: atuacao
+            label: Atuação
+            widget: object
+            collapsed: true
+            fields:
+              - { name: rotulo, label: Rótulo, widget: string }
+              - { name: titulo, label: Título, widget: string, hint: "Itálico: *palavra*" }
+              - name: cartoes
+                label: Cartões
+                widget: list
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+
+          - name: sobre
+            label: Sobre
+            widget: object
+            collapsed: true
+            fields:
+              - { name: rotulo, label: Rótulo, widget: string }
+              - { name: titulo, label: Título, widget: string, hint: "Itálico: *palavra*" }
+              - name: paragrafos
+                label: Parágrafos
+                widget: list
+                field: { name: texto, label: Parágrafo, widget: text }
+              - { name: frase, label: Frase de destaque, widget: string, required: false }
+              - { name: foto, label: Foto (proporção 3:4), widget: image }
+              - { name: foto_alt, label: Descrição da foto (acessibilidade), widget: string }
+
+          - name: trajetoria
+            label: Trajetória
+            widget: object
+            collapsed: true
+            fields:
+              - { name: mostrar, label: Mostrar esta seção, widget: boolean, default: true }
+              - { name: rotulo, label: Rótulo, widget: string }
+              - { name: titulo, label: Título, widget: string, hint: "Itálico: *palavra*" }
+              - name: itens
+                label: Itens
+                widget: list
+                summary: "{{fields.periodo}} · {{fields.titulo}}"
+                fields:
+                  - { name: periodo, label: Período, widget: string }
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+
+          - name: contato
+            label: Contato
+            widget: object
+            collapsed: true
+            fields:
+              - { name: rotulo, label: Rótulo, widget: string }
+              - { name: titulo, label: Título, widget: string, hint: "Itálico: *palavra*" }
+              - { name: texto, label: Texto, widget: text }
+              - { name: rotulo_whatsapp, label: Rótulo do WhatsApp, widget: string }
+              - { name: rotulo_instagram, label: Rótulo do Instagram, widget: string }
+              - { name: rotulo_linkedin, label: Rótulo do LinkedIn, widget: string }
+              - name: formulario
+                label: Formulário
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: nome, label: Campo nome, widget: string }
+                  - { name: telefone, label: Campo telefone, widget: string }
+                  - { name: telefone_exemplo, label: Exemplo de telefone, widget: string }
+                  - { name: para, label: Pergunta "atendimento é para", widget: string }
+                  - { name: opcoes, label: Opções (separadas por vírgula), widget: list }
+                  - { name: opcao_inicial, label: Opção já marcada, widget: string, hint: "Igual a uma das opções acima." }
+                  - { name: mensagem, label: Campo mensagem, widget: string }
+                  - { name: botao, label: Texto do botão, widget: string }
+                  - { name: confirmacao, label: Aviso após enviar, widget: string }
+                  - { name: saudacao, label: Início da mensagem no WhatsApp, widget: string, hint: "O nome da pessoa entra logo depois." }
+
+          - name: rodape
+            label: Rodapé
+            widget: object
+            collapsed: true
+            fields:
+              - name: versiculo
+                label: Versículo
+                widget: object
+                fields:
+                  - { name: mostrar, label: Mostrar versículo, widget: boolean, default: true }
+                  - { name: texto, label: Texto, widget: text }
+                  - { name: referencia, label: Referência, widget: string }
+              - { name: logo_alt, label: Descrição do logo (acessibilidade), widget: string }
+              - { name: texto, label: Texto abaixo do logo, widget: string }
+
+      - name: site
+        label: Contatos e configurações
+        file: data/site.yaml
+        fields:
+          - { name: nome, label: Nome, widget: string }
+          - { name: titulo, label: Título da aba e do Google, widget: string }
+          - { name: descricao, label: Descrição para o Google, widget: text }
+          - { name: whatsapp, label: WhatsApp (só números com 55 e DDD), widget: string, pattern: ['^\d{12,13}$', "Só números, ex.: 5531988387168"] }
+          - { name: whatsappExibicao, label: WhatsApp como aparece na página, widget: string }
+          - { name: whatsappMensagem, label: Mensagem pronta nos botões de WhatsApp, widget: string, required: false }
+          - { name: instagram, label: Link do Instagram, widget: string, required: false }
+          - { name: instagramExibicao, label: Instagram como aparece na página, widget: string, required: false }
+          - { name: linkedin, label: Link do LinkedIn, widget: string, required: false }
+          - { name: linkedinExibicao, label: LinkedIn como aparece na página, widget: string, required: false }
+          - { name: googleTagManager, label: Google Tag Manager (ID GTM-...), widget: string, required: false }
+          - { name: animacoes, label: Animações ligadas, widget: boolean, default: true }

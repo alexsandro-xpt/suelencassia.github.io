@@ -1,0 +1,215 @@
+{{- $d := site.Data.home -}}
+{{- $s := site.Data.site -}}
+{{- $wa := printf "https://wa.me/%s" $s.whatsapp -}}
+{{- $waLink := $wa -}}
+{{- with $s.whatsappMensagem }}{{ $waLink = printf "%s?text=%s" $wa (urlquery .) }}{{ end -}}
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
+{{- $heroSrc := resources.Get $d.hero.foto -}}
+{{- $heroS := $heroSrc.Resize "480x webp" -}}
+{{- $heroL := $heroSrc.Resize "960x webp" -}}
+{{- $sobreSrc := resources.Get $d.sobre.foto -}}
+{{- $sobreS := $sobreSrc.Resize "460x webp" -}}
+{{- $sobreL := $sobreSrc.Resize "920x webp" -}}
+{{- $og := $sobreSrc.Fill "1200x630 Top jpg" -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $gtm := "" }}{{ if hugo.IsProduction }}{{ $gtm = $s.googleTagManager | default "" }}{{ end }}
+{{- with $gtm }}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',{{ . }});</script>
+{{- end }}
+<title>{{ $s.titulo }}</title>
+<meta name="description" content="{{ $s.descricao }}">
+<meta name="theme-color" content="#127E98">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ $s.titulo }}">
+<meta property="og:description" content="{{ $s.descricao }}">
+<meta property="og:image" content="{{ $og.Permalink }}">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body{{ if $s.animacoes }} data-animacoes{{ end }}>
+{{- with $gtm }}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ . }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{{- end }}
+<div class="progress" data-progress aria-hidden="true"></div>
+
+{{/* ───────── Topo ───────── */}}
+<header id="topo" class="hero">
+  <img class="hero__mark" data-drift="0.22" src="{{ "img/logo-mark-white.svg" | relURL }}" alt="" aria-hidden="true">
+  <nav class="nav" data-anim="fade" data-dur="900" aria-label="Principal">
+    <a class="nav__brand" href="#topo"><img class="nav__logo" src="{{ "img/logo-name-white.svg" | relURL }}" alt="{{ $s.nome }}"></a>
+    {{- range $d.menu.links }}
+    <a class="nav__link" href="#{{ .ancora }}">{{ .texto }}</a>
+    {{- end }}
+    <a class="btn btn--light btn--sm" href="{{ $waLink }}" target="_blank" rel="noopener">{{ $d.menu.botao }}</a>
+  </nav>
+  <div class="hero__wrap">
+    <div class="hero__text">
+      <p class="hero__eyebrow" data-anim="rise" data-delay="150">{{ $d.hero.chamada }}</p>
+      <h1 class="hero__title">
+        {{- range $i, $w := split $d.hero.titulo " " -}}
+        <span data-anim="blur" data-delay="{{ add 300 (mul $i 48) }}" data-dur="1100">{{ $w | markdownify }}</span>{{ " " }}
+        {{- end -}}
+      </h1>
+      <p class="hero__lead" data-anim="rise" data-delay="1050">{{ $d.hero.subtitulo }}</p>
+      <div class="hero__cta" data-anim="rise" data-delay="1200">
+        <a class="btn btn--light hero__cta1" href="{{ $waLink }}" target="_blank" rel="noopener">{{ $d.hero.botao_principal }}</a>
+        <a class="btn btn--outline hero__cta2" href="#contato">{{ $d.hero.botao_secundario }}</a>
+      </div>
+    </div>
+    <div class="hero__photo" data-anim="photo" data-delay="350" data-dur="1500" data-drift="0.08">
+      <div class="ring" data-ring aria-hidden="true"></div>
+      <div class="ring" data-ring aria-hidden="true"></div>
+      <div class="ring" data-ring aria-hidden="true"></div>
+      <img src="{{ $heroL.RelPermalink }}" srcset="{{ $heroS.RelPermalink }} 480w, {{ $heroL.RelPermalink }} 960w" sizes="(max-width: 720px) 78vw, 480px" width="{{ $heroL.Width }}" height="{{ $heroL.Height }}" alt="{{ $d.hero.foto_alt }}" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+{{/* ───────── Resumo ───────── */}}
+<section class="stats" aria-label="Resumo">
+  <div class="stats__inner">
+    {{- range $i, $r := $d.resumo }}
+    <div class="stat" data-anim="rise" data-delay="{{ mul $i 110 }}">
+      <p class="stat__big">{{ $r.destaque }}</p>
+      <p class="stat__small">{{ $r.texto }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<main>
+{{/* ───────── Atuação ───────── */}}
+<section id="atuacao" class="section">
+  <p class="eyebrow" data-anim="rise">{{ $d.atuacao.rotulo }}</p>
+  <h2 class="h2 h2--narrow" data-anim="blur" data-delay="80" data-dur="1200">{{ $d.atuacao.titulo | markdownify }}</h2>
+  <div class="cards">
+    {{- range $i, $c := $d.atuacao.cartoes }}
+    <article class="card" data-anim="card" data-delay="{{ mul $i 140 }}" data-dur="1100">
+      <p class="card__num">{{ printf "%02d" (add $i 1) }}</p>
+      <h3 class="card__title">{{ $c.titulo }}</h3>
+      <p class="card__text">{{ $c.texto | markdownify }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>
+
+{{/* ───────── Sobre ───────── */}}
+<section id="sobre" class="about">
+  <img class="about__mark" data-parallax="-0.12" src="{{ "img/logo-mark.svg" | relURL }}" alt="" aria-hidden="true">
+  <div class="about__inner">
+    <div class="about__media" data-reveal-group>
+      <div class="about__backing" data-parallax="0.08" data-anim="fade" data-delay="500"></div>
+      <div class="about__frame" data-anim="wipe" data-dur="1500">
+        <img data-anim="zoom" data-dur="2000" src="{{ $sobreL.RelPermalink }}" srcset="{{ $sobreS.RelPermalink }} 460w, {{ $sobreL.RelPermalink }} 920w" sizes="(max-width: 500px) 90vw, 460px" width="{{ $sobreL.Width }}" height="{{ $sobreL.Height }}" alt="{{ $d.sobre.foto_alt }}" loading="lazy">
+      </div>
+    </div>
+    <div class="about__body">
+      <p class="eyebrow" data-anim="rise">{{ $d.sobre.rotulo }}</p>
+      <h2 class="h2 h2--about" data-anim="blur" data-delay="80" data-dur="1200">{{ $d.sobre.titulo | markdownify }}</h2>
+      {{- range $i, $t := $d.sobre.paragrafos }}
+      <p class="about__p" data-anim="rise" data-delay="{{ add 160 (mul $i 110) }}">{{ $t | markdownify }}</p>
+      {{- end }}
+      {{- with $d.sobre.frase }}
+      <p class="about__quote" data-anim="rise" data-delay="{{ add 160 (mul (len $d.sobre.paragrafos) 110) }}">{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* ───────── Trajetória ───────── */}}
+{{- if $d.trajetoria.mostrar }}
+<section id="trajetoria" class="section section--flush">
+  <p class="eyebrow" data-anim="rise">{{ $d.trajetoria.rotulo }}</p>
+  <h2 class="h2 h2--timeline" data-anim="blur" data-delay="80" data-dur="1200">{{ $d.trajetoria.titulo | markdownify }}</h2>
+  {{- range $i, $t := $d.trajetoria.itens }}
+  <div class="timeline__row" data-anim="left" data-delay="{{ mul $i 90 }}">
+    <p class="timeline__when">{{ $t.periodo }}</p>
+    <div class="timeline__what">
+      <h3 class="timeline__title">{{ $t.titulo }}</h3>
+      <p class="timeline__text">{{ $t.texto | markdownify }}</p>
+    </div>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+
+{{/* ───────── Contato ───────── */}}
+<section id="contato" class="contact">
+  <img class="contact__mark" data-parallax="-0.12" src="{{ "img/logo-mark-white.svg" | relURL }}" alt="" aria-hidden="true">
+  <div class="contact__inner">
+    <div class="contact__info">
+      <p class="eyebrow eyebrow--on-dark" data-anim="rise">{{ $d.contato.rotulo }}</p>
+      <h2 class="h2 h2--contact" data-anim="blur" data-delay="80" data-dur="1200">{{ $d.contato.titulo | markdownify }}</h2>
+      <p class="contact__lead" data-anim="rise" data-delay="200">{{ $d.contato.texto | markdownify }}</p>
+      <div class="channel" data-anim="rise" data-delay="260">
+        <p class="channel__label">{{ $d.contato.rotulo_whatsapp }}</p>
+        <a class="channel__link" href="{{ $waLink }}" target="_blank" rel="noopener">{{ $s.whatsappExibicao }}</a>
+      </div>
+      {{- with $s.instagram }}
+      <div class="channel" data-anim="rise" data-delay="360">
+        <p class="channel__label">{{ $d.contato.rotulo_instagram }}</p>
+        <a class="channel__link" href="{{ . }}" target="_blank" rel="noopener">{{ $s.instagramExibicao }}</a>
+      </div>
+      {{- end }}
+      {{- with $s.linkedin }}
+      <div class="channel" data-anim="rise" data-delay="460">
+        <p class="channel__label">{{ $d.contato.rotulo_linkedin }}</p>
+        <a class="channel__link" href="{{ . }}" target="_blank" rel="noopener">{{ $s.linkedinExibicao }}</a>
+      </div>
+      {{- end }}
+    </div>
+    {{- with $d.contato.formulario }}
+    <form class="form" data-anim="card" data-delay="150" data-dur="1200" data-whatsapp="{{ $wa }}" data-saudacao="{{ .saudacao }}" data-para="{{ .opcao_inicial }}">
+      <h3 class="form__title">{{ .titulo }}</h3>
+      <label class="field">{{ .nome }}
+        <input class="input" name="nome" required autocomplete="name"></label>
+      <label class="field">{{ .telefone }}
+        <input class="input" name="telefone" type="tel" required autocomplete="tel" placeholder="{{ .telefone_exemplo }}"></label>
+      <div class="field">
+        <span id="f-para-label">{{ .para }}</span>
+        <div class="pills" role="radiogroup" aria-labelledby="f-para-label">
+          {{- $inicial := .opcao_inicial }}
+          {{- range .opcoes }}
+          <button class="pill" type="button" role="radio" aria-checked="{{ if eq . $inicial }}true{{ else }}false{{ end }}" data-v="{{ . }}">{{ . }}</button>
+          {{- end }}
+        </div>
+      </div>
+      <label class="field">{{ .mensagem }}
+        <textarea class="input input--area" name="mensagem" rows="4"></textarea></label>
+      <button class="btn btn--solid" type="submit">{{ .botao }}</button>
+      <p class="form__sent" role="status" hidden>{{ .confirmacao }}</p>
+    </form>
+    {{- end }}
+  </div>
+</section>
+</main>
+
+{{/* ───────── Rodapé ───────── */}}
+<footer class="footer">
+  <div class="footer__inner">
+    {{- with $d.rodape.versiculo }}{{ if .mostrar }}
+    <p class="footer__verse" data-anim="blur" data-dur="1200">{{ .texto }} <span>{{ .referencia }}</span></p>
+    {{- end }}{{ end }}
+    <div class="footer__brand" data-anim="rise" data-delay="150">
+      <img src="{{ "img/logo-full.svg" | relURL }}" alt="{{ $d.rodape.logo_alt }}">
+      <p>{{ $d.rodape.texto }}</p>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>
