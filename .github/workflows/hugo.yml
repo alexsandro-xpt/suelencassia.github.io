@@ -1,10 +1,10 @@
-# Publica o site no GitHub Pages a cada push no branch hugo.
+# Publica o site no GitHub Pages a cada push no branch decap.
 # No repositório: Settings → Pages → Source: "GitHub Actions".
 name: Publicar site
 
 on:
   push:
-    branches: [hugo]
+    branches: [decap]
   workflow_dispatch:
 
 permissions:

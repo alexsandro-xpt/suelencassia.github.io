@@ -3,8 +3,8 @@
 # Publicação: troque pelo seu repositório no GitHub (usuario/repositorio).
 backend:
   name: github
-  repo: USUARIO/REPOSITORIO
-  branch: hugo
+  repo: alexsandro-xpt/suelencassia.github.io
+  branch: decap
   commit_messages:
     create: "Conteúdo: cria {{slug}}"
     update: "Conteúdo: atualiza {{slug}}"
