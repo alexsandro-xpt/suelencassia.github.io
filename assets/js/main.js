@@ -34,7 +34,6 @@
 
   // ───────── Animações ─────────
   if (!document.body.hasAttribute('data-animacoes')) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root = document.body;
   if (!root.animate || !window.IntersectionObserver) return;
 
